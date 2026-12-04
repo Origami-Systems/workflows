@@ -82,6 +82,12 @@ jobs:
           push: ${{ inputs.push }}
           platforms: ${{ inputs.platforms }}
 
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.vendor=Origami Systems
+            org.opencontainers.image.title=${{ inputs.image }}
+
           tags: |
             ghcr.io/origami-systems/${{ inputs.image }}:${{ inputs.tag }}
             ghcr.io/origami-systems/${{ inputs.image }}:${{ github.sha }}

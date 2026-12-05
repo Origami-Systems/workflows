@@ -1,0 +1,46 @@
+name: App Nuxt Workspace Check
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        description: GitHub Actions runner
+        type: string
+        default: ubuntu-latest
+      run-tests:
+        description: Run the workspace test suite
+        type: boolean
+        default: true
+      run-typechecks:
+        description: Run typecheck scripts across the workspace
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  check:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          cache: true
+          working-directory: .
+          registry-url: https://npm.pkg.github.com/
+          scope: "@origami-systems"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Check workspace
+        run: vp check
+      - name: Test workspace
+        if: inputs.run-tests
+        run: vp test
+      - name: Typecheck workspace packages
+        if: inputs.run-typechecks
+        run: vp run -r typecheck

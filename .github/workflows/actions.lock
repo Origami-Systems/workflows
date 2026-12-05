@@ -24,6 +24,9 @@ workflows:
     '.github/workflows/app-nuxt-check.yml':
         - 'actions/checkout@v7'
         - 'voidzero-dev/setup-vp@v1.22.0'
+    '.github/workflows/app-nuxt-workspace-check.yml':
+        - 'actions/checkout@v7'
+        - 'voidzero-dev/setup-vp@v1.22.0'
     '.github/workflows/astro-build.yml':
         - 'actions/checkout@v6'
         - 'actions/deploy-pages@v5'

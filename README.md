@@ -103,4 +103,15 @@ The integration workflow calls the frontend checks against fixtures, including a
 
 The `app-go-lint.yml` and `app-go-build.yml` workflows target a Go module in `backend/`. The build reads `backend/VERSION`, uses `backend` as its Docker context, and defaults to `dockerfiles/backend.Dockerfile`. The `app-nuxt-check.yml` workflow installs from the repository root and runs Nuxt preparation and checks in `frontend/`; `app-nuxt-build.yml` uses the root Docker context and `dockerfiles/frontend.Dockerfile`. The build workflows accept an `environment` input (default `production`) and pass it as the Docker `ENV` build argument. Their remaining permissions, secrets and image inputs match the Go and Nuxt workflows above.
 
+`app-nuxt-workspace-check.yml` installs at the repository root and runs `vp check`, `vp test`, and `vp run -r typecheck` for workspace packages with a typecheck script. It requires `contents: read` and `packages: read`. Set `run-tests` or `run-typechecks` to `false` if a workspace does not provide those checks. `runner` defaults to `ubuntu-latest`. Package installation must prepare any generated types needed by the checks.
+
+```yaml
+jobs:
+  workspace:
+    permissions:
+      contents: read
+      packages: read
+    uses: Origami-Systems/workflows/.github/workflows/app-nuxt-workspace-check.yml@main
+```
+
 Reusable workflows cannot filter the caller's events. Add `paths` filters to each app's pull request and push callers, including shared workspace files used by the frontend. See the Signups repository's `.github/workflows/app-*-*.yml` for an example. Publish these reusable workflows before enabling callers that reference `@main`.

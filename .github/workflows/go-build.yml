@@ -82,6 +82,7 @@ jobs:
           git ls-remote https://github.com/Origami-Systems/go-shared.git HEAD > /dev/null
 
       - name: Set up QEMU
+        if: ${{ !((inputs.platforms == 'linux/amd64' && runner.arch == 'X64') || (inputs.platforms == 'linux/arm64' && runner.arch == 'ARM64')) }}
         uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx

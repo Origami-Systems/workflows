@@ -16,6 +16,10 @@ permissions:
   contents: read
   packages: read
 
+concurrency:
+  group: test-reusable-checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   astro-root-fixture:
     uses: ./.github/workflows/astro-check.yml

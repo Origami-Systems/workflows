@@ -112,6 +112,7 @@ jobs:
           file: ${{ inputs.dockerfile }}
           push: ${{ inputs.push }}
           platforms: ${{ inputs.platforms }}
+          provenance: false
 
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}

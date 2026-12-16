@@ -3,6 +3,8 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/app-ci-changes.yml':
+        - 'actions/checkout@v7'
     '.github/workflows/app-go-build.yml':
         - 'actions/checkout@v7'
         - 'actions/create-github-app-token@v3'

@@ -1,0 +1,53 @@
+name: App CI changes
+on:
+  workflow_call:
+    inputs:
+      workflow:
+        required: true
+        type: string
+    outputs:
+      changed:
+        value: ${{ jobs.changes.outputs.changed }}
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      # Opening or reopening a PR uses the caller's full PR path filter.
+      changed: ${{ steps.diff.outputs.changed || 'true' }}
+    steps:
+      - uses: actions/checkout@v7
+        if: github.event.action == 'synchronize'
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          sparse-checkout: .github/workflows
+      - id: diff
+        if: github.event.action == 'synchronize'
+        env:
+          BEFORE: ${{ github.event.before }}
+          WORKFLOW: ${{ inputs.workflow }}
+        run: |
+          # A previous head can become unreachable after a force push.
+          if ! git fetch --no-tags --depth=1 origin "$BEFORE"; then
+            echo "::warning::Previous head unavailable. Running checks."
+            exit 0
+          fi
+
+          # Reuse the caller's path list for the entire push, including deletions.
+          ruby -ryaml <<'RUBY'
+          workflow = YAML.safe_load_file(".github/workflows/#{ENV.fetch('WORKFLOW')}")
+          trigger = workflow['on'] || workflow.fetch(true)
+          paths = trigger.fetch('pull_request').fetch('paths').map do |path|
+            path.start_with?('!') ? ":(exclude,glob)#{path[1..]}" : ":(glob)#{path}"
+          end
+          system('git', 'diff', '--quiet', '--no-renames', ENV.fetch('BEFORE'), 'HEAD', '--', *paths)
+          case $?.exitstatus
+          when 0 then File.open(ENV.fetch('GITHUB_OUTPUT'), 'a') { |out| out.puts 'changed=false' }
+          when 1 then exit 0
+          else abort 'Failed to compare push revisions'
+          end
+          RUBY

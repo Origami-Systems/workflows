@@ -91,6 +91,36 @@ jobs:
       deploy: true
 ```
 
+## Shared images
+
+`images.yml` builds four base images for `linux/amd64` and `linux/arm64` and publishes them to `ghcr.io/origami-systems`.
+
+| Image | Version tag | Contents |
+| --- | --- | --- |
+| `go-builder` | `1.27` | Go on Alpine with git, `GOPRIVATE` set for this organization, and `CGO_ENABLED=0` |
+| `go-runtime` | `1` | `scratch` with CA certificates, running as UID 65532 |
+| `node-builder` | `26` | Node.js on Debian slim with git and pnpm |
+| `node-runtime` | `26` | Node.js on Debian slim with `NODE_ENV=production`, running as `node` |
+
+The workflow publishes when `images/` or the workflow changes on `main`, and rebuilds every Sunday to pick up base image and package updates. Pull requests build the images without publishing them.
+
+Each build moves `latest` and the version tag. It also publishes a dated tag such as `1.27-20261218`, which a second build on the same day overwrites. Builds from a push add a `sha-<commit>` tag. Pin the image digest if the base must never change.
+
+```dockerfile
+FROM --platform=$BUILDPLATFORM ghcr.io/origami-systems/go-builder:1.27 AS builder
+ARG TARGETOS TARGETARCH
+COPY . .
+RUN GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -o /server ./cmd/main/
+
+FROM ghcr.io/origami-systems/go-runtime:1
+COPY --from=builder /server /server
+ENTRYPOINT ["/server"]
+```
+
+`go-runtime` has no time zone data, so import `time/tzdata` in services that call `time.LoadLocation`. It runs as a non-root user. Docker allows that user to bind port 80, but some other container runtimes do not.
+
+Dependabot updates Node.js within its major version. For a new Node.js major or Go minor version, change the Dockerfile and the version in the `images.yml` matrix together. Update `PNPM_VERSION` by hand.
+
 ## Maintenance
 
 Dependabot maintains GitHub Actions dependencies. Readable action references are pinned to commits in `.github/workflows/actions.lock`, including dependencies used by composite actions. Review lockfile changes, including commit and repository identity changes, with each dependency update. The actionlint version in `lint.yml` is pinned separately and needs manual updates.

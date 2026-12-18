@@ -1,0 +1,106 @@
+name: Publish Docker Images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - images/**
+      - .github/workflows/images.yml
+  pull_request:
+    paths:
+      - images/**
+      - .github/workflows/images.yml
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Pull requests and manual runs on other branches build without publishing.
+  PUBLISH: ${{ github.ref == 'refs/heads/main' }}
+
+jobs:
+  build:
+    name: Build ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # Keep each version in step with the FROM line in its Dockerfile.
+        include:
+          - file: images/app-go.Dockerfile
+            target: builder
+            image: go-builder
+            version: "1.27"
+          - file: images/app-go.Dockerfile
+            target: runtime
+            image: go-runtime
+            version: "1"
+          - file: images/app-node.Dockerfile
+            target: builder
+            image: node-builder
+            version: "26"
+          - file: images/app-node.Dockerfile
+            target: runtime
+            image: node-runtime
+            version: "26"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Only the builder images run commands for the non-native architecture.
+      - name: Set up QEMU
+        if: matrix.target == 'builder'
+        uses: docker/setup-qemu-action@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Login to GHCR
+        if: env.PUBLISH == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/origami-systems/${{ matrix.image }}
+          tags: |
+            type=raw,value=latest
+            type=raw,value=${{ matrix.version }}
+            type=raw,value=${{ matrix.version }}-{{date 'YYYYMMDD'}}
+            type=sha,enable=${{ github.event_name == 'push' }}
+          labels: |
+            org.opencontainers.image.title=${{ matrix.image }}
+            org.opencontainers.image.description=Shared ${{ matrix.image }} base image for Origami Systems apps
+            org.opencontainers.image.vendor=Origami Systems
+
+      # No layer cache: it would keep old apt and apk packages in the weekly rebuild.
+      - name: Build image
+        uses: docker/build-push-action@v7
+        with:
+          context: images
+          file: ${{ matrix.file }}
+          target: ${{ matrix.target }}
+          platforms: linux/amd64,linux/arm64
+          push: ${{ env.PUBLISH == 'true' }}
+          pull: true
+          provenance: false
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

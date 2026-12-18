@@ -12,3 +12,16 @@ updates:
           - "*"
     commit-message:
       prefix: "ci"
+
+  - package-ecosystem: docker
+    directory: /images
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "build"
+    # These bumps also need a new version in the images.yml matrix.
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+      - dependency-name: golang
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

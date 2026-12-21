@@ -6,7 +6,7 @@ on:
             runner:
                 description: GitHub Actions runner
                 type: string
-                default: ubuntu-latest
+                default: blacksmith-4vcpu-ubuntu-2604
 
             node-version:
                 description: Node.js version
@@ -38,7 +38,7 @@ jobs:
 
         steps:
             - name: Checkout repository
-              uses: actions/checkout@v6
+              uses: useblacksmith/checkout@v1.8.3
 
             - name: Set up Vite+
               uses: voidzero-dev/setup-vp@v1.22.0

@@ -16,7 +16,7 @@ on:
         description: GitHub Actions runner
         required: false
         type: string
-        default: ubuntu-latest
+        default: blacksmith-4vcpu-ubuntu-2604
       working-directory:
         description: Go module working directory
         required: false
@@ -36,7 +36,7 @@ jobs:
       GOPRIVATE: github.com/Origami-Systems/*
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: useblacksmith/checkout@v1.8.3
         with:
           persist-credentials: false
       - name: Generate GitHub App token

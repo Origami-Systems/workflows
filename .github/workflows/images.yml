@@ -28,7 +28,7 @@ env:
 jobs:
   build:
     name: Build ${{ matrix.image }}
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     timeout-minutes: 15
     permissions:
       contents: read
@@ -56,7 +56,7 @@ jobs:
             version: "26"
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: useblacksmith/checkout@v1
         with:
           persist-credentials: false
 
@@ -65,8 +65,8 @@ jobs:
         if: matrix.target == 'builder'
         uses: docker/setup-qemu-action@v4
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
+      - name: Setup Blacksmith Builder
+        uses: useblacksmith/setup-docker-builder@v1
 
       - name: Login to GHCR
         if: env.PUBLISH == 'true'
@@ -93,7 +93,7 @@ jobs:
 
       # No layer cache: it would keep old apt and apk packages in the weekly rebuild.
       - name: Build image
-        uses: docker/build-push-action@v7
+        uses: useblacksmith/build-push-action@v2
         with:
           context: images
           file: ${{ matrix.file }}

@@ -60,6 +60,9 @@ jobs:
         with:
           go-version: ${{ inputs.go-version }}
           cache-dependency-path: ${{ inputs.working-directory }}/go.sum
+      - name: Generate code
+        working-directory: ${{ inputs.working-directory }}
+        run: go generate ./...
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v9
         with:

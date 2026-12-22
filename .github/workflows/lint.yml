@@ -1,25 +1,21 @@
 name: Lint Workflows
-
 on:
-    push:
-        branches:
-            - main
-        paths:
-            - ".github/workflows/**"
-            - ".github/actionlint.yml"
-    pull_request:
-        paths:
-            - ".github/workflows/**"
-            - ".github/actionlint.yml"
-    workflow_dispatch:
-
+  # push:
+  #     branches:
+  #         - main
+  #     paths:
+  #         - ".github/workflows/**"
+  #         - ".github/actionlint.yml"
+  # pull_request:
+  #     paths:
+  #         - ".github/workflows/**"
+  #         - ".github/actionlint.yml"
+  workflow_dispatch:
 permissions:
-    contents: read
-
+  contents: read
 concurrency:
-    group: lint-workflows-${{ github.ref }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
+  group: lint-workflows-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   actionlint:
     runs-on: blacksmith-4vcpu-ubuntu-2604

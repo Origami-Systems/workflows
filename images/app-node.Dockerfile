@@ -25,6 +25,10 @@ FROM base AS runtime
 
 ENV NODE_ENV=production
 
+# Runs in each app's build. The Sentry server config reads this when the app starts.
+ONBUILD ARG ENV=production
+ONBUILD ENV NUXT_PUBLIC_ENVIRONMENT=$ENV
+
 USER node
 
 EXPOSE 3000

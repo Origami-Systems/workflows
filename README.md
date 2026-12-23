@@ -19,7 +19,7 @@ jobs:
       working-directory: .
 ```
 
-`nuxt-build.yml` builds a Docker image and optionally pushes to GHCR. It requires `contents: read` and `packages: write`, including when `push` is false under the current permission contract. The caller's `GITHUB_TOKEN` needs access to any private packages used during the Docker build. `SENTRY_AUTH_TOKEN` is optional and passed as a BuildKit secret. Inputs: required `image`; `tag` defaults to `latest`; `push` defaults to `true`; `dockerfile` defaults to `Dockerfile.production`; `context` defaults to `.`; `platforms` defaults to `linux/amd64`; and `runner` defaults to `ubuntu-latest`. It tags the image with both `tag` and the commit SHA.
+`nuxt-build.yml` builds a Docker image and optionally pushes to GHCR. It requires `contents: read` and `packages: write`, including when `push` is false under the current permission contract. The caller's `GITHUB_TOKEN` needs access to any private packages used during the Docker build. `SENTRY_AUTH_TOKEN` is optional and passed as a BuildKit secret. Inputs: required `image`; `tag` defaults to `latest`; `push` defaults to `true`; `dockerfile` defaults to `Dockerfile.production`; `context` defaults to `.`; `platforms` defaults to `linux/amd64`; and `runner` defaults to `ubuntu-latest`. It tags the image with both `tag` and the commit SHA. It passes the Docker `ENV` build argument as `staging` when the `dockerfile` name ends in `.staging`, and `production` otherwise.
 
 ```yaml
 jobs:
@@ -100,7 +100,7 @@ jobs:
 | `go-builder` | `1.27` | Go on Alpine with git, `GOPRIVATE` set for this organization, and `CGO_ENABLED=0` |
 | `go-runtime` | `1` | `scratch` with CA certificates, running as UID 65532 |
 | `node-builder` | `26` | Node.js on Debian slim with git and pnpm |
-| `node-runtime` | `26` | Node.js on Debian slim with `NODE_ENV=production`, running as `node` |
+| `node-runtime` | `26` | Node.js on Debian slim with `NODE_ENV=production`, running as `node`. Sets `NUXT_PUBLIC_ENVIRONMENT` in the app's image from the `ENV` build argument (default `production`) |
 
 The workflow publishes when `images/` or the workflow changes on `main`, and rebuilds every Sunday to pick up base image and package updates. Pull requests build the images without publishing them.
 

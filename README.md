@@ -65,7 +65,7 @@ Go lint inputs are `go-version` (default `1.27.3`), `lint-version` (default `v2.
 
 ## Astro
 
-`astro-check.yml` installs with Vite+ and runs a build command. It requires `contents: read` and `packages: read`. Inputs are `runner` (default `ubuntu-latest`), `node-version` (default `26.13.1`), `working-directory` (default `.`), and `build-command` (default `vp run build`). The setup action installs and detects the lockfile in `working-directory`.
+`astro-check.yml` installs with Vite+ and runs a build command. It requires `contents: read` and `packages: read`. Inputs are `runner` (default `ubuntu-latest`), `node-version` (default `26.15.1`), `working-directory` (default `.`), and `build-command` (default `vp run build`). The setup action installs and detects the lockfile in `working-directory`.
 
 ```yaml
 jobs:
@@ -76,7 +76,7 @@ jobs:
     uses: Origami-Systems/workflows/.github/workflows/astro-check.yml@main
 ```
 
-`astro-build.yml` builds with the Astro action and deploys to GitHub Pages by default. It requires `contents: read`, `packages: read`, `pages: write`, and `id-token: write`; configure the caller repository's Pages source to use GitHub Actions. Inputs are `runner`, `node-version`, `package-manager` (default `pnpm@12.23.0`), `build-command` (default `pnpm run build`), `path` (default `.`), and `deploy` (default `true`).
+`astro-build.yml` builds with the Astro action and deploys to GitHub Pages by default. It requires `contents: read`, `packages: read`, `pages: write`, and `id-token: write`; configure the caller repository's Pages source to use GitHub Actions. Inputs are `runner`, `node-version`, `package-manager` (default `pnpm@12.30.1`), `build-command` (default `pnpm run build`), `path` (default `.`), and `deploy` (default `true`).
 
 ```yaml
 jobs:

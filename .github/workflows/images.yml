@@ -66,7 +66,9 @@ jobs:
         uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
-        uses: useblacksmith/setup-docker-builder@v1.15.0
+        uses: useblacksmith/setup-docker-builder@v2.4.0
+        with:
+          cache-key: ${{ github.repository }}/${{ matrix.image }}
 
       - name: Login to GHCR
         if: env.PUBLISH == 'true'

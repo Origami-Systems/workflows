@@ -11,7 +11,7 @@ workflows:
         - 'docker/setup-qemu-action@v4'
         - 'useblacksmith/build-push-action@v2.3.0'
         - 'useblacksmith/checkout@v1.8.3'
-        - 'useblacksmith/setup-docker-builder@v1.15.0'
+        - 'useblacksmith/setup-docker-builder@v2.4.0'
     '.github/workflows/app-go-lint.yml':
         - 'actions/create-github-app-token@v3'
         - 'actions/setup-go@v7'
@@ -22,7 +22,7 @@ workflows:
         - 'docker/setup-qemu-action@v4'
         - 'useblacksmith/build-push-action@v2.3.0'
         - 'useblacksmith/checkout@v1.8.3'
-        - 'useblacksmith/setup-docker-builder@v1.15.0'
+        - 'useblacksmith/setup-docker-builder@v2.4.0'
     '.github/workflows/app-nuxt-check.yml':
         - 'useblacksmith/checkout@v1.8.3'
         - 'voidzero-dev/setup-vp@v1.22.0'
@@ -42,7 +42,7 @@ workflows:
         - 'docker/setup-qemu-action@v4'
         - 'useblacksmith/build-push-action@v2.3.0'
         - 'useblacksmith/checkout@v1.8.3'
-        - 'useblacksmith/setup-docker-builder@v1.15.0'
+        - 'useblacksmith/setup-docker-builder@v2.4.0'
     '.github/workflows/go-lint.yml':
         - 'actions/create-github-app-token@v3'
         - 'actions/setup-go@v7'
@@ -54,7 +54,7 @@ workflows:
         - 'docker/setup-qemu-action@v4'
         - 'useblacksmith/build-push-action@v2.3.0'
         - 'useblacksmith/checkout@v1.8.3'
-        - 'useblacksmith/setup-docker-builder@v1.15.0'
+        - 'useblacksmith/setup-docker-builder@v2.4.0'
     '.github/workflows/integration.yml': []
     '.github/workflows/lint.yml':
         - 'actions/setup-go@v7'
@@ -64,7 +64,7 @@ workflows:
         - 'docker/setup-qemu-action@v4'
         - 'useblacksmith/build-push-action@v2.3.0'
         - 'useblacksmith/checkout@v1.8.3'
-        - 'useblacksmith/setup-docker-builder@v1.15.0'
+        - 'useblacksmith/setup-docker-builder@v2.4.0'
     '.github/workflows/nuxt-check.yml':
         - 'useblacksmith/checkout@v1.8.3'
         - 'voidzero-dev/setup-vp@v1.22.0'
@@ -151,9 +151,9 @@ dependencies:
         commit: 'sha1-75c49b6ed30ce59336e9252425796cfcfac155f8'
         owner_id: 156274793
         repo_id: 1107788336
-    'useblacksmith/setup-docker-builder@v1.15.0':
-        ref: 'v1.15.0'
-        commit: 'sha1-00b770997181b0ea829a64add3dbd306fe9cfa25'
+    'useblacksmith/setup-docker-builder@v2.4.0':
+        ref: 'v2.4.0'
+        commit: 'sha1-9657a6e02ca6445e6d6ce5ffaf370f4828dea50d'
         owner_id: 156274793
         repo_id: 1030038037
     'voidzero-dev/setup-vp@v1.22.0':

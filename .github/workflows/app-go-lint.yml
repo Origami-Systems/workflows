@@ -27,6 +27,11 @@ on:
         required: false
         type: boolean
         default: false
+      repositories:
+        description: Private repositories the Go build can download from, separated by commas
+        required: false
+        type: string
+        default: stack
     secrets:
       CI_APP_PRIVATE_KEY:
         required: true
@@ -51,7 +56,7 @@ jobs:
           client-id: ${{ vars.CI_APP_CLIENT_ID }}
           private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-          repositories: stack
+          repositories: ${{ inputs.repositories }}
       - name: Configure Git authentication
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}

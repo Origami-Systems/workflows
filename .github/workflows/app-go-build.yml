@@ -56,7 +56,7 @@ jobs:
       packages: write
     steps:
       - name: Checkout repository
-        uses: useblacksmith/checkout@v1.8.3
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Generate GitHub App token

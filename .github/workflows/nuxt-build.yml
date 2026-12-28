@@ -13,7 +13,7 @@ on:
       runner:
         description: GitHub Actions runner
         type: string
-        default: blacksmith-4vcpu-ubuntu-2604
+        default: ubuntu-latest
       dockerfile:
         description: Path to Dockerfile
         type: string

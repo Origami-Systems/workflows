@@ -16,7 +16,7 @@ on:
         description: GitHub Actions runner
         required: false
         type: string
-        default: blacksmith-4vcpu-ubuntu-2604
+        default: ubuntu-latest
       working-directory:
         description: Go module working directory
         required: false

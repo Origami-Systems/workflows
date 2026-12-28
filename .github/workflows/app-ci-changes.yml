@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   changes:
-    runs-on: blacksmith-4vcpu-ubuntu-2604
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       # Opening or reopening a PR uses the caller's full PR path filter.

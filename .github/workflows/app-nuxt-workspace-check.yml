@@ -6,7 +6,7 @@ on:
       runner:
         description: GitHub Actions runner
         type: string
-        default: blacksmith-4vcpu-ubuntu-2604
+        default: ubuntu-latest
       run-tests:
         description: Run the workspace test suite
         type: boolean
